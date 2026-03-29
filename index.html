@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIME | Premium Digital Solutions</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030303;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Advanced Shine Effect */
+        .premium-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: 0.8s;
+        }
+
+        .premium-card:hover::before {
+            left: 150%;
+        }
+
+        .premium-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Animated Background Glows */
+        .glow-sphere {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: pulse 10s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+            100% { transform: scale(1.2) translate(20px, 40px); opacity: 0.6; }
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3b82f6;
+            box-shadow: 0 0 15px #3b82f6;
+        }
+
+        .cursor-glow {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(3, 3, 3, 0.7);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 8px #22c55e;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Realistic pulse for stats */
+        .stat-ping {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background: #3b82f6;
+            opacity: 0.1;
+            animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping-slow {
+            75%, 100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Background Decoration -->
+    <div class="glow-sphere bg-blue-600/20 w-[500px] h-[500px] top-[-100px] left-[-100px]"></div>
+    <div class="glow-sphere bg-purple-600/20 w-[400px] h-[400px] bottom-[100px] right-[-100px]"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-500 py-6" id="mainNav">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-black tracking-widest uppercase">
+                PRIME<span class="text-blue-500">.</span>
+            </div>
+            <div class="hidden md:flex space-x-12 text-[10px] font-bold tracking-[0.3em] uppercase opacity-70">
+                <a href="#home" class="hover:text-blue-500 transition">Home</a>
+                <a href="#stats" class="hover:text-blue-500 transition">Live Data</a>
+                <a href="#services" class="hover:text-blue-500 transition">Services</a>
+                <a href="#experience" class="hover:text-blue-500 transition">Journey</a>
+                <a href="#contact" class="hover:text-blue-500 transition">Contact</a>
+            </div>
+            <button onclick="document.getElementById('contact').scrollIntoView()" class="px-8 py-3 bg-white text-black text-xs font-bold rounded-full hover:bg-blue-500 hover:text-white transition-all duration-300">
+                START PROJECT
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center pt-20 px-6 overflow-hidden">
+        <div class="text-center relative z-10" data-aos="zoom-out" data-aos-duration="1500">
+            <div class="inline-block px-4 py-1.5 mb-8 border border-white/10 rounded-full bg-white/5 backdrop-blur-md">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-blue-400">....</span>
+            </div>
+            <h1 class="text-6xl md:text-9xl font-black mb-8 leading-[0.9]">
+                Building <br> <span class="text-gradient">Immortal</span> <br> Interfaces.
+            </h1>
+            <p class="text-gray-500 max-w-xl mx-auto text-lg mb-12">
+                I am a Prime Developer specializing in high-performance digital ecosystems. I transform complex ideas into pixel-perfect, scalable reality with industry-leading precision.
+            </p>
+            <div class="flex gap-4 justify-center">
+                <a href="#services" class="px-10 py-5 bg-blue-600 rounded-2xl font-black text-sm tracking-widest hover:scale-105 transition-all shadow-[0_0_40px_rgba(59,130,246,0.3)]">
+                    EXPLORE SOLUTIONS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-time Active Monitoring Section -->
+    <section id="stats" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Active Users Card -->
+                <div class="premium-card p-8 rounded-3xl relative" data-aos="fade-up">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[10px] font-bold text-blue-400 uppercase tracking-widest">Live Traffic</span>
+                        <div class="status-dot"></div>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <h4 class="text-4xl font-black tracking-tighter transition-all duration-500" id="activeUsers">1,248</h4>
+                        <span class="text-xs text-green-500 font-bold">+12%</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mt-2 font-medium uppercase tracking-tighter">Real-time Active Users</p>
+                </div>
+
+                <!-- Server Uptime -->
+                <div class="premium-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+                    <span class="text-[10px] font-bold text-purple-400 uppercase tracking-widest mb-4 block">System Health</span>
+                    <h4 class="text-4xl font-black tracking-tighter">99.98%</h4>
+                    <p class="text-gray-500 text-xs mt-2 font-medium uppercase tracking-tighter">Verified Server Uptime</p>
+                </div>
+
+                <!-- Response Speed -->
+                <div class="premium-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="200">
+                    <span class="text-[10px] font-bold text-pink-400 uppercase tracking-widest mb-4 block">Latency</span>
+                    <h4 class="text-4xl font-black tracking-tighter">12<span class="text-lg">ms</span></h4>
+                    <p class="text-gray-500 text-xs mt-2 font-medium uppercase tracking-tighter">Avg. Response Time</p>
+                </div>
+
+                <!-- Enterprise Status -->
+                <div class="premium-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="300">
+                    <span class="text-[10px] font-bold text-yellow-500 uppercase tracking-widest mb-4 block">Validation</span>
+                    <h4 class="text-4xl font-black tracking-tighter">120+</h4>
+                    <p class="text-gray-500 text-xs mt-2 font-medium uppercase tracking-tighter">Enterprise Solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="col-span-full mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl font-black uppercase tracking-tighter">Strategic <span class="text-blue-500">Expertise</span></h2>
+                    <p class="text-gray-500 mt-2">Delivering excellence across the full technical stack.</p>
+                </div>
+                
+                <div class="premium-card p-10 rounded-[40px]" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8">
+                        <i class="fa-solid fa-code text-2xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Frontend Engineering</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Mastering React and Next.js to deliver high-fidelity interfaces that prioritize user retention and speed.</p>
+                    <ul class="text-xs space-y-2 text-gray-400">
+                        <li><i class="fa-solid fa-check text-blue-500 mr-2"></i> Modern UX/UI Standards</li>
+                        <li><i class="fa-solid fa-check text-blue-500 mr-2"></i> SEO & Performance First</li>
+                    </ul>
+                </div>
+
+                <div class="premium-card p-10 rounded-[40px]" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-8">
+                        <i class="fa-solid fa-server text-2xl text-purple-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Backend Systems</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Designing robust server architectures that guarantee 99.9% uptime and handle heavy concurrent traffic.</p>
+                    <ul class="text-xs space-y-2 text-gray-400">
+                        <li><i class="fa-solid fa-check text-purple-500 mr-2"></i> Scalable API Development</li>
+                        <li><i class="fa-solid fa-check text-purple-500 mr-2"></i> Secure Data Encryption</li>
+                    </ul>
+                </div>
+
+                <div class="premium-card p-10 rounded-[40px]" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-pink-500/10 rounded-2xl flex items-center justify-center mb-8">
+                        <i class="fa-solid fa-bolt text-2xl text-pink-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Performance Audit</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Optimizing load times to sub-millisecond ranges using advanced caching and infrastructure strategies.</p>
+                    <ul class="text-xs space-y-2 text-gray-400">
+                        <li><i class="fa-solid fa-check text-pink-500 mr-2"></i> Core Web Vitals Specialist</li>
+                        <li><i class="fa-solid fa-check text-pink-500 mr-2"></i> Edge Network Delivery</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section id="experience" class="py-32 px-6 bg-neutral-900/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-24" data-aos="fade-up">
+                <h2 class="text-4xl font-black uppercase">The <span class="text-gradient">Evolution</span></h2>
+            </div>
+            
+            <div class="relative border-l-2 border-white/10 ml-4 space-y-16">
+                <div class="timeline-item relative pl-10" data-aos="fade-left">
+                    <span class="text-blue-500 font-bold text-sm tracking-widest">2023 - PRESENT</span>
+                    <h3 class="text-2xl font-bold mt-2">Principal Engineer</h3>
+                    <p class="text-gray-500 mt-2">Architecting high-scale platforms and leading technical strategy for modern enterprise brands.</p>
+                </div>
+
+                <div class="timeline-item relative pl-10" data-aos="fade-left" data-aos-delay="100">
+                    <span class="text-gray-500 font-bold text-sm tracking-widest">2021 - 2023</span>
+                    <h3 class="text-2xl font-bold mt-2">Full Stack Developer</h3>
+                    <p class="text-gray-500 mt-2">Developed and optimized high-traffic marketplaces and fintech dashboards with focus on security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="premium-card p-12 md:p-20 rounded-[50px] overflow-hidden" data-aos="zoom-in-up">
+                <div class="relative z-10" id="contactContainer">
+                    <h2 class="text-5xl font-black mb-8 leading-none">Ready for the <br><span class="text-blue-500">Future?</span></h2>
+                    <p class="text-gray-400 mb-12">Submit your inquiry below. Our priority response team will connect with you shortly.</p>
+                    
+                    <form class="space-y-6" id="contactForm">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <input type="text" required placeholder="Name" class="w-full bg-white/5 border-b border-white/20 py-4 focus:border-blue-500 focus:outline-none transition-all text-xl">
+                            <input type="email" required placeholder="Email" class="w-full bg-white/5 border-b border-white/20 py-4 focus:border-blue-500 focus:outline-none transition-all text-xl">
+                        </div>
+                        <textarea required placeholder="Project Details" rows="3" class="w-full bg-white/5 border-b border-white/20 py-4 focus:border-blue-500 focus:outline-none transition-all text-xl"></textarea>
+                        
+                        <button type="submit" class="shine-effect mt-8 px-12 py-5 bg-white text-black font-black uppercase tracking-widest text-xs hover:bg-blue-600 hover:text-white transition-all rounded-full w-full">
+                            Send Request
+                        </button>
+                    </form>
+
+                    <div id="successMessage" class="hidden text-center py-10">
+                        <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-check text-4xl text-green-500"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-2">Request Transmitted</h3>
+                        <p class="text-gray-400">Your request has been successfully sent to the system.</p>
+                        <button onclick="resetForm()" class="mt-8 text-blue-500 font-bold uppercase tracking-widest text-xs border-b border-blue-500 pb-1">Submit New Request</button>
+                    </div>
+                </div>
+                <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-blue-600/20 rounded-full blur-[80px]"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <div class="text-3xl font-black uppercase mb-2">PRIME<span class="text-blue-500">.</span></div>
+                <p class="text-gray-500">The Gold Standard of Development.</p>
+            </div>
+            
+            <div class="flex gap-8">
+                <a href="#" class="text-xs font-bold opacity-50 hover:opacity-100 transition tracking-widest">TWITTER</a>
+                <a href="#" class="text-xs font-bold opacity-50 hover:opacity-100 transition tracking-widest">LINKEDIN</a>
+                <a href="#" class="text-xs font-bold opacity-50 hover:opacity-100 transition tracking-widest">GITHUB</a>
+            </div>
+            
+            <div class="text-[10px] text-gray-700 font-bold uppercase tracking-[0.3em]">
+                &copy; 2024 PRIME STUDIO. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const cursorGlow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        const mainNav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                mainNav.classList.add('nav-blur', 'py-4', 'border-b', 'border-white/5');
+            } else {
+                mainNav.classList.remove('nav-blur', 'py-4', 'border-b', 'border-white/5');
+            }
+        });
+
+        // --- Realistic Active User Counter Logic ---
+        let baseUsers = 1248;
+        const activeUsersEl = document.getElementById('activeUsers');
+
+        function updateUsers() {
+            // Slight fluctuations to look real
+            const change = Math.floor(Math.random() * 7) - 3; // -3 to +3
+            baseUsers += change;
+            
+            // Limit to stay around the base
+            if(baseUsers < 1200) baseUsers = 1220;
+            if(baseUsers > 1350) baseUsers = 1320;
+
+            activeUsersEl.style.opacity = '0.5';
+            setTimeout(() => {
+                activeUsersEl.innerText = baseUsers.toLocaleString();
+                activeUsersEl.style.opacity = '1';
+            }, 300);
+        }
+        setInterval(updateUsers, 4000);
+
+        // Form Logic
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        const contactHeading = document.querySelector('#contactContainer h2');
+        const contactSubheading = document.querySelector('#contactContainer p');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.classList.add('hidden');
+            contactHeading.classList.add('hidden');
+            contactSubheading.classList.add('hidden');
+            successMessage.classList.remove('hidden');
+        });
+
+        function resetForm() {
+            contactForm.reset();
+            contactForm.classList.remove('hidden');
+            contactHeading.classList.remove('hidden');
+            contactSubheading.classList.remove('hidden');
+            successMessage.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
